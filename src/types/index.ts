@@ -11,7 +11,7 @@ export interface OrderItem {
   quantity: number; unit_price: number; line_total: number;
 }
 export interface Order {
-  id: string; reference_code: string; channel: "online" | "in_store"; payment_method: "card" | "cash";
+  id: string; reference_code: string; channel: "online" | "in_store"; payment_method: "card" | "cash" | "cod";
   customer_name: string | null; customer_phone: string | null; city: string | null; address: string | null;
   customer_latitude: number | null; customer_longitude: number | null; items_json: OrderItem[];
   subtotal_amount: number; discount_amount: number; promo_code: string | null; shipping_amount: number;

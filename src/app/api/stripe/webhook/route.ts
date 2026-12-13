@@ -3,14 +3,14 @@ import Stripe from "stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
-const getStripe = () => new Stripe(process.env.STRIPE_SECRET_KEY!);
+import { getStripe } from "@/lib/stripe";
 
 export async function POST(req: Request) {
   const stripe = getStripe();
   const sig = req.headers.get("stripe-signature");
   const raw = await req.text();
   let event: Stripe.Event;
-  try { event = stripe.webhooks.constructEvent(raw, sig!, process.env.STRIPE_WEBHOOK_SECRET!); }
+  try { event = await stripe.webhooks.constructEventAsync(raw, sig!, process.env.STRIPE_WEBHOOK_SECRET!); }
   catch { return NextResponse.json({ error: "Invalid signature" }, { status: 400 }); }
 
   if (event.type === "checkout.session.completed") {

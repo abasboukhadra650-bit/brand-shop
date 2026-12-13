@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { createClient } from "@/lib/supabase/server";
 import type { Product, StoreSettings } from "@/types";
 
-const getStripe = () => new Stripe(process.env.STRIPE_SECRET_KEY!);
+import { getStripe } from "@/lib/stripe";
 
 export async function POST(req: Request) {
   const stripe = getStripe();

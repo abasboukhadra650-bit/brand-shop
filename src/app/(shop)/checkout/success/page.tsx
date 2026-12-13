@@ -1,4 +1,4 @@
-import Stripe from "stripe";
+import { getStripe } from "@/lib/stripe";
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSettings } from "@/lib/auth";
@@ -9,7 +9,7 @@ import type { StoreSettings } from "@/types";
 export default async function Success({ searchParams }: { searchParams: { session_id?: string } }) {
   const id = searchParams.session_id;
   if (!id) return <main className="p-8 text-center">Missing session.</main>;
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+  const stripe = getStripe();
   const session = await stripe.checkout.sessions.retrieve(id);
   if (session.payment_status !== "paid") return <main className="p-8 text-center">Payment not completed. <Link href="/cart" className="underline">Back to cart</Link></main>;
 
