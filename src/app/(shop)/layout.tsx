@@ -7,7 +7,7 @@ import { SocialLinks, FloatingWhatsApp } from "@/components/Social";
 import type { StoreSettings } from "@/types";
 
 export default async function ShopLayout({ children }: { children: React.ReactNode }) {
-  const s = (await getSettings()) as StoreSettings;
+  const s = ((await getSettings()) ?? {}) as StoreSettings;
   const pixel = (s.meta_pixel_id ?? "").replace(/\D/g, "");
   return (
     <CartProvider>
